@@ -31,6 +31,9 @@ function normalizeQuery(raw) {
   return raw.normalize('NFKC').trim().toLocaleLowerCase('zh-CN');
 }
 
+export const CATALOG_PAGE_SIZE = 12;
+export const CATALOG_PAGE_MAX = 50;
+
 export function catalogueWithExtra(count) {
   integer(count,0,300,'样本商品数量');
   const products = [...featured];
@@ -95,18 +98,44 @@ export function createCatalogue(products, lots) {
     inventory() {
       return new Map([...byLot].map(([id,lot]) => [id,lot.quantity]));
     },
-    browse({group='',query=''} = {}) {
+    matchRecords({group='',query=''} = {}) {
       demand(!group || catalogueGroups.some(item => item.id === group),
         400,'INVALID_QUERY','未知商品分类');
       const key = normalizeQuery(query);
       const records = [];
       for (const item of search) {
         const product = bySku.get(item.sku);
-        if (group && product.group !== group || !item.query.includes(key)) continue;
+        if ((group && product.group !== group) || !item.query.includes(key)) continue;
         const {sku,name,band,unit,price,group:category,min} = product;
         records.push({sku,name,band,unit,price,group:category,min});
       }
       return records;
+    },
+    browse(options) {
+      return this.matchRecords(options);
+    },
+    remaining(sku, inventory) {
+      return grouped.get(sku).reduce((sum,lot) => sum + (inventory?.get(lot.id) ?? lot.quantity),0);
+    },
+    page({group='',query='',limit=CATALOG_PAGE_SIZE,offset=0,inventory=null,availableOnly=true} = {}) {
+      const matched = this.matchRecords({group,query});
+      const withStock = matched.map(record => ({
+        ...record, remaining:this.remaining(record.sku,inventory),
+      }));
+      const sellable = availableOnly && inventory
+        ? withStock.filter(record => record.remaining >= record.min)
+        : withStock;
+      const total = sellable.length;
+      const safeOffset = Math.max(0,Math.trunc(offset));
+      const safeLimit = Math.max(1,Math.trunc(limit));
+      const records = sellable.slice(safeOffset,safeOffset+safeLimit);
+      const nextOffset = safeOffset + records.length;
+      return {
+        records,total,matched:withStock.length,
+        soldOut:withStock.length-total,
+        offset:safeOffset,limit:safeLimit,
+        hasMore:nextOffset < total,nextOffset,
+      };
     },
     definition() {
       return {products:[...bySku.values()],lots:[...byLot.values()]};

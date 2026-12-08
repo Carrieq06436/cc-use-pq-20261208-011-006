@@ -11,12 +11,51 @@ export function observePage() {
 export function collectPage() {
   return {
     marks:Object.fromEntries(performance.getEntriesByType('mark').map(entry => [entry.name,entry.startTime])),
-    assets:performance.getEntriesByType('resource').map(entry => ({
-      path:new URL(entry.name).pathname,start:entry.startTime,duration:entry.duration,
-      network:entry.transferSize, encoded:entry.encodedBodySize, decoded:entry.decodedBodySize,
-    })),
+    assets:performance.getEntriesByType('resource').map(entry => {
+      const parsed = new URL(entry.name);
+      return {
+        path:parsed.pathname, search:parsed.search, start:entry.startTime, duration:entry.duration,
+        network:entry.transferSize, encoded:entry.encodedBodySize, decoded:entry.decodedBodySize,
+      };
+    }),
     longTasks:globalThis.blocked,
     navigation:performance.getEntriesByType('navigation')[0].transferSize,
+  };
+}
+
+export function catalogCalls(measurement) {
+  return measurement.assets
+    .filter(entry => entry.path === '/api/catalog')
+    .map(entry => {
+      const params = new URLSearchParams(entry.search ?? '');
+      return {
+        q:params.get('q') ?? '', group:params.get('group') ?? '',
+        limit:params.get('limit') ?? '', offset:Number(params.get('offset') ?? 0),
+        page:params.get('page') ?? '',
+        start:entry.start, duration:entry.duration,
+        network:entry.network, encoded:entry.encoded, decoded:entry.decoded,
+      };
+    });
+}
+
+export function catalogGate(measurement, {fullBytes, pageSize=12} = {}) {
+  const calls = catalogCalls(measurement);
+  const ready = measurement.marks['list-ready'];
+  const first = calls[0] ?? null;
+  const beforeReady = calls.filter(call => Number.isFinite(ready) && call.start <= ready + 1);
+  const prefetched = beforeReady.filter(call => call.offset > 0 || call.limit === 'all');
+  const firstBytes = first ? first.network : 0;
+  const half = fullBytes ? fullBytes/2 : null;
+  return {
+    pageSize, fullBytes:fullBytes ?? null,
+    first:{offset:first?.offset ?? null,limit:first?.limit ?? null,bytes:firstBytes,
+      decoded:first?.decoded ?? null,start:first?.start ?? null,duration:first?.duration ?? null},
+    calls:calls.length,
+    beforeReady:beforeReady.length,
+    prefetchedSegments:prefetched.length,
+    halfLimit:half,
+    passesByteHalf:half === null ? null : firstBytes > 0 && firstBytes < half,
+    passesNoPrefetch:prefetched.length === 0 && beforeReady.length === 1,
   };
 }
 

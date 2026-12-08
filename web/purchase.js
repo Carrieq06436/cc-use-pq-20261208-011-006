@@ -49,7 +49,12 @@ function displayReceipt(receipt) {
   return section;
 }
 
-export function mount(host, cart) {
+export function mount(host, cart, _product, _add, api = {}) {
+  const openLineDetail = (row,source) => {
+    if (typeof api.openDetail === 'function') {
+      api.openDetail({sku:row.sku,name:row.name,unit:row.unit},source);
+    }
+  };
   const destination = element('select','',{id:'destination',required:''});
   const day = element('select','',{id:'delivery-day'});
   for (let i=0;i<=6;i++) day.append(element('option',businessDay(i),{value:i}));
@@ -102,7 +107,13 @@ export function mount(host, cart) {
       count.append(quantity);
       const remove = element('td');
       remove.append(action('移除',() => cart.set(row.sku,0),{'aria-label':'移除'+row.name}));
-      return [row.name,row.unit,count,remove];
+      const nameCell = element('td');
+      nameCell.append(element('span',row.name,{class:'cart-name'}));
+      const detail = action('批次详情',event => openLineDetail(row,event.currentTarget),
+        {'data-cart-detail':row.sku,class:'link-button'});
+      detail.setAttribute('aria-label','按编号查看 '+row.name+' 的批次余量');
+      nameCell.append(detail);
+      return [nameCell,row.unit,count,remove];
     });
     selection.replaceChildren(items.length ? table(['展品','单位','采购量','操作'],items) :
       element('p','请先将展品加入采购单。'));

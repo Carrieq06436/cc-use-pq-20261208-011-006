@@ -1,0 +1,2222 @@
+{
+  "manifests": [
+    {
+      "entry": "storefront-75be4a19.js",
+      "style": "store-c24ec87da8c6a8d3.css",
+      "id": "b5dcd43dd26be3ae3597e5f25c8a5809857f706293b47395eebd5fc6b4bfa757",
+      "mode": "full",
+      "assets": {
+        "store-c24ec87da8c6a8d3.css": {
+          "bytes": 3681,
+          "gzip": 1463,
+          "brotli": 1208,
+          "type": "text/css; charset=utf-8"
+        },
+        "storefront-75be4a19.js": {
+          "bytes": 23626,
+          "gzip": 7528,
+          "brotli": 6263,
+          "type": "text/javascript; charset=utf-8",
+          "imports": [],
+          "dynamic": [],
+          "feature": [
+            "batches.js",
+            "cart.js",
+            "client.js",
+            "contract.js",
+            "purchase.js",
+            "query-epoch.js",
+            "storefront.js"
+          ]
+        }
+      },
+      "initial": [
+        "storefront-75be4a19.js"
+      ],
+      "initialGzip": 7528,
+      "featureGzip": 7528
+    },
+    {
+      "entry": "storefront-bef624dc.js",
+      "style": "store-c24ec87da8c6a8d3.css",
+      "id": "9616f5023fe8228beecb292ff04919e40da787834acf5b220f2ebecd3a89999c",
+      "mode": "split",
+      "assets": {
+        "store-c24ec87da8c6a8d3.css": {
+          "bytes": 3681,
+          "gzip": 1463,
+          "brotli": 1208,
+          "type": "text/css; charset=utf-8"
+        },
+        "storefront-bef624dc.js": {
+          "bytes": 13322,
+          "gzip": 4585,
+          "brotli": 3797,
+          "type": "text/javascript; charset=utf-8",
+          "imports": [],
+          "dynamic": [
+            "batches-e809bace.js",
+            "purchase-98b82228.js"
+          ],
+          "feature": [
+            "cart.js",
+            "client.js",
+            "contract.js",
+            "query-epoch.js",
+            "storefront.js"
+          ]
+        },
+        "batches-e809bace.js": {
+          "bytes": 1440,
+          "gzip": 793,
+          "brotli": 625,
+          "type": "text/javascript; charset=utf-8",
+          "imports": [
+            "storefront-bef624dc.js"
+          ],
+          "dynamic": [],
+          "feature": [
+            "batches.js"
+          ]
+        },
+        "purchase-98b82228.js": {
+          "bytes": 9069,
+          "gzip": 3280,
+          "brotli": 2661,
+          "type": "text/javascript; charset=utf-8",
+          "imports": [
+            "storefront-bef624dc.js"
+          ],
+          "dynamic": [],
+          "feature": [
+            "purchase.js"
+          ]
+        }
+      },
+      "initial": [
+        "storefront-bef624dc.js"
+      ],
+      "initialGzip": 4585,
+      "featureGzip": 8658
+    }
+  ],
+  "profiles": [
+    {
+      "workload": "narrow-small",
+      "cards": 6,
+      "mode": "full",
+      "browser": "141.0.7390.37",
+      "commitMs": 846.4218340000002,
+      "metrics": {
+        "firstViewMs": 514.5,
+        "navigation": 1834,
+        "firstViewBytes": 11349,
+        "startupJavaScript": [
+          "storefront-75be4a19.js"
+        ],
+        "assetRequests": [
+          {
+            "path": "/assets/store-c24ec87da8c6a8d3.css",
+            "search": "",
+            "start": 151.80000000074506,
+            "duration": 162.89999999850988,
+            "network": 1508,
+            "encoded": 1208,
+            "decoded": 3681
+          },
+          {
+            "path": "/assets/storefront-75be4a19.js",
+            "search": "",
+            "start": 152.39999999850988,
+            "duration": 222.40000000223517,
+            "network": 6563,
+            "encoded": 6263,
+            "decoded": 23626
+          }
+        ],
+        "detailLatency": 134.90000000223517,
+        "quoteReady": 3.599999997764826,
+        "longTasks": [
+          {
+            "start": 316.5,
+            "duration": 52
+          }
+        ],
+        "blocking": 2
+      },
+      "phases": [
+        {
+          "label": "catalogue",
+          "ms": 514.5,
+          "start": 0,
+          "finish": 514.5,
+          "transferred": 9515,
+          "scripts": [
+            {
+              "name": "storefront-75be4a19.js",
+              "network": 6563
+            }
+          ],
+          "tasks": [
+            {
+              "start": 316.5,
+              "duration": 52
+            }
+          ]
+        },
+        {
+          "label": "batch",
+          "ms": 134.90000000223517,
+          "start": 4743.099999997765,
+          "finish": 4878,
+          "transferred": 624,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "cart",
+          "ms": 3.599999997764826,
+          "start": 4974.5,
+          "finish": 4978.099999997765,
+          "transferred": 0,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "quotation",
+          "ms": 152.70000000298023,
+          "start": 5475.099999997765,
+          "finish": 5627.800000000745,
+          "transferred": 845,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "commit",
+          "ms": 157.69999999925494,
+          "start": 4241.199999999255,
+          "finish": 4398.89999999851,
+          "transferred": 1113,
+          "scripts": [],
+          "tasks": []
+        }
+      ],
+      "catalogTimeline": [
+        {
+          "q": "",
+          "group": "",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 381.0999999977648,
+          "duration": 128.70000000298023,
+          "network": 1144,
+          "encoded": 844,
+          "decoded": 844
+        },
+        {
+          "q": "",
+          "group": "grain",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 811.5999999977648,
+          "duration": 210.80000000074506,
+          "network": 0,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 1008.3000000007451,
+          "duration": 132.29999999701977,
+          "network": 655,
+          "encoded": 355,
+          "decoded": 355
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 4509.39999999851,
+          "duration": 140.80000000074506,
+          "network": 530,
+          "encoded": 230,
+          "decoded": 230
+        }
+      ],
+      "evidence": {
+        "workload": "narrow-small",
+        "extra": 0,
+        "pageSize": 12,
+        "fullCatalogBytes": 669,
+        "firstSegment": {
+          "bytes": 844,
+          "search": "?q=&group=&limit=12&offset=0",
+          "fullBytes": 669
+        },
+        "byteHalfGate": {
+          "pass": null,
+          "note": "少量目录首段即全量，不适用半额门槛"
+        },
+        "browserGateAtReady": {
+          "pageSize": 12,
+          "fullBytes": 669,
+          "first": {
+            "offset": 0,
+            "limit": "12",
+            "bytes": 1144,
+            "decoded": 844,
+            "start": 381.0999999977648,
+            "duration": 128.70000000298023
+          },
+          "calls": 1,
+          "beforeReady": 1,
+          "prefetchedSegments": 0,
+          "halfLimit": 334.5,
+          "passesByteHalf": false,
+          "passesNoPrefetch": true
+        },
+        "race": {
+          "delayedStaleGrain": true,
+          "staleReintroduced": false,
+          "finalGroups": [
+            "fresh"
+          ],
+          "status": "找到 2 件可订展品（分类「鲜食玉米」），首段显示 2 件"
+        },
+        "paging": {
+          "segmentsLoaded": 1,
+          "totalCards": 2,
+          "pageInfos": [],
+          "pagerEnd": true
+        },
+        "crossCategory": {
+          "cartSkus": [
+            "oat",
+            "corn"
+          ],
+          "quoteLots": [
+            "corn-early×6",
+            "oat-early×2"
+          ]
+        },
+        "soldout": {
+          "freshMatched": 2,
+          "freshAvailable": 1,
+          "soldOutSkus": [
+            "corn"
+          ],
+          "catalogCountReflectsSoldOut": true,
+          "detail": {
+            "status": 200,
+            "sku": "corn",
+            "lots": [
+              {
+                "id": "corn-early",
+                "quantity": 0
+              },
+              {
+                "id": "corn-late",
+                "quantity": 0
+              }
+            ]
+          }
+        },
+        "cartDetailBySku": {
+          "request": "/api/product/corn",
+          "status": 200
+        },
+        "quoteRetention": {
+          "soldOutLineRetained": true,
+          "issue": "UNAVAILABLE",
+          "available": 0,
+          "afterRemoval": {
+            "sku": "oat",
+            "lots": [
+              "oat-early×2"
+            ],
+            "feasible": true
+          }
+        },
+        "cache": {
+          "page": "rival",
+          "cachedAssets": [
+            "store-c24ec87da8c6a8d3.css",
+            "storefront-75be4a19.js"
+          ],
+          "catalogReloadCalls": 1,
+          "catalogNetworkOnReload": [
+            1019
+          ]
+        }
+      },
+      "recovery": {
+        "path": "/api/order/req-403d4e23-7128-4375-8f0f-4b70eeaf8ba9",
+        "status": 200,
+        "key": "req-403d4e23-7128-4375-8f0f-4b70eeaf8ba9",
+        "packing": "order-2.csv"
+      },
+      "api": [
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 844
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=0",
+          "status": 200,
+          "bytes": 355
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 863
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 844
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "search": "",
+          "status": 200,
+          "bytes": 324
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 554
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 201,
+          "bytes": 547
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 409,
+          "bytes": 959
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 861
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 201,
+          "bytes": 813
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 549
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 201,
+          "bytes": 518
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=0",
+          "status": 200,
+          "bytes": 230
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?group=fresh&limit=12&offset=0",
+          "status": 200,
+          "bytes": 230
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "search": "",
+          "status": 200,
+          "bytes": 324
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "search": "",
+          "status": 200,
+          "bytes": 324
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 742
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 545
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/req-403d4e23-7128-4375-8f0f-4b70eeaf8ba9",
+          "search": "",
+          "status": 200,
+          "bytes": 796
+        },
+        {
+          "method": "GET",
+          "path": "/api/packing/req-403d4e23-7128-4375-8f0f-4b70eeaf8ba9",
+          "search": "",
+          "status": 200,
+          "bytes": 587
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 719
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 719
+        }
+      ],
+      "observed": "窄屏慢网下完成分段首屏、快速换类竞态、逐段浏览、杂粮→鲜食跨类采购、并发抢批 409 重核、末批售罄计数与详情、采购单保留售罄项报价、编号详情、找回与清单、缓存重载"
+    },
+    {
+      "workload": "narrow-large",
+      "cards": 12,
+      "mode": "full",
+      "browser": "141.0.7390.37",
+      "commitMs": 811.0024589999994,
+      "metrics": {
+        "firstViewMs": 546.6000000014901,
+        "navigation": 1834,
+        "firstViewBytes": 12177,
+        "startupJavaScript": [
+          "storefront-75be4a19.js"
+        ],
+        "assetRequests": [
+          {
+            "path": "/assets/store-c24ec87da8c6a8d3.css",
+            "search": "",
+            "start": 153.69999999925494,
+            "duration": 162.20000000298023,
+            "network": 1508,
+            "encoded": 1208,
+            "decoded": 3681
+          },
+          {
+            "path": "/assets/storefront-75be4a19.js",
+            "search": "",
+            "start": 154.30000000074506,
+            "duration": 220.19999999925494,
+            "network": 6563,
+            "encoded": 6263,
+            "decoded": 23626
+          }
+        ],
+        "detailLatency": 140.69999999925494,
+        "quoteReady": 2.599999997764826,
+        "longTasks": [],
+        "blocking": 0
+      },
+      "phases": [
+        {
+          "label": "catalogue",
+          "ms": 546.6000000014901,
+          "start": 0,
+          "finish": 546.6000000014901,
+          "transferred": 10343,
+          "scripts": [
+            {
+              "name": "storefront-75be4a19.js",
+              "network": 6563
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "batch",
+          "ms": 140.69999999925494,
+          "start": 5473.300000000745,
+          "finish": 5614,
+          "transferred": 624,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "cart",
+          "ms": 2.599999997764826,
+          "start": 5721.10000000149,
+          "finish": 5723.699999999255,
+          "transferred": 0,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "quotation",
+          "ms": 159.69999999925494,
+          "start": 6205.5,
+          "finish": 6365.199999999255,
+          "transferred": 845,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "commit",
+          "ms": 169.19999999925494,
+          "start": 4604.60000000149,
+          "finish": 4773.800000000745,
+          "transferred": 1113,
+          "scripts": [],
+          "tasks": []
+        }
+      ],
+      "catalogTimeline": [
+        {
+          "q": "",
+          "group": "",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 382.80000000074506,
+          "duration": 159.5,
+          "network": 1972,
+          "encoded": 1672,
+          "decoded": 1672
+        },
+        {
+          "q": "",
+          "group": "grain",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 790.4000000022352,
+          "duration": 211,
+          "network": 0,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 988.6000000014901,
+          "duration": 152.09999999776483,
+          "network": 2078,
+          "encoded": 1778,
+          "decoded": 1778
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 12,
+          "page": "",
+          "start": 1626.300000000745,
+          "duration": 144.69999999925494,
+          "network": 2115,
+          "encoded": 1815,
+          "decoded": 1815
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 24,
+          "page": "",
+          "start": 1824.1000000014901,
+          "duration": 157,
+          "network": 1974,
+          "encoded": 1674,
+          "decoded": 1674
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 4839.900000002235,
+          "duration": 140.59999999776483,
+          "network": 2095,
+          "encoded": 1795,
+          "decoded": 1795
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 12,
+          "page": "",
+          "start": 5025.60000000149,
+          "duration": 149.80000000074506,
+          "network": 2116,
+          "encoded": 1816,
+          "decoded": 1816
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 24,
+          "page": "",
+          "start": 5222.199999999255,
+          "duration": 149.60000000149012,
+          "network": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        }
+      ],
+      "evidence": {
+        "workload": "narrow-large",
+        "extra": 100,
+        "pageSize": 12,
+        "fullCatalogBytes": 13150,
+        "firstSegment": {
+          "bytes": 1672,
+          "search": "?q=&group=&limit=12&offset=0",
+          "fullBytes": 13150
+        },
+        "byteHalfGate": {
+          "pass": true,
+          "ratio": 0.12714828897338404
+        },
+        "browserGateAtReady": {
+          "pageSize": 12,
+          "fullBytes": 13150,
+          "first": {
+            "offset": 0,
+            "limit": "12",
+            "bytes": 1972,
+            "decoded": 1672,
+            "start": 382.80000000074506,
+            "duration": 159.5
+          },
+          "calls": 1,
+          "beforeReady": 1,
+          "prefetchedSegments": 0,
+          "halfLimit": 6575,
+          "passesByteHalf": true,
+          "passesNoPrefetch": true
+        },
+        "race": {
+          "delayedStaleGrain": true,
+          "staleReintroduced": false,
+          "finalGroups": [
+            "fresh"
+          ],
+          "status": "找到 35 件可订展品（分类「鲜食玉米」），首段显示 12 件"
+        },
+        "paging": {
+          "segmentsLoaded": 3,
+          "totalCards": 35,
+          "pageInfos": [
+            "第 2 段 · 已显示 24 / 共 35 件可订",
+            "第 3 段 · 已显示 35 / 共 35 件可订"
+          ],
+          "pagerEnd": true
+        },
+        "crossCategory": {
+          "cartSkus": [
+            "oat",
+            "corn"
+          ],
+          "quoteLots": [
+            "corn-early×6",
+            "oat-early×2"
+          ]
+        },
+        "soldout": {
+          "freshMatched": 35,
+          "freshAvailable": 34,
+          "soldOutSkus": [
+            "corn"
+          ],
+          "catalogCountReflectsSoldOut": true,
+          "detail": {
+            "status": 200,
+            "sku": "corn",
+            "lots": [
+              {
+                "id": "corn-early",
+                "quantity": 0
+              },
+              {
+                "id": "corn-late",
+                "quantity": 0
+              }
+            ]
+          }
+        },
+        "cartDetailBySku": {
+          "request": "/api/product/corn",
+          "status": 200
+        },
+        "quoteRetention": {
+          "soldOutLineRetained": true,
+          "issue": "UNAVAILABLE",
+          "available": 0,
+          "afterRemoval": {
+            "sku": "oat",
+            "lots": [
+              "oat-early×2"
+            ],
+            "feasible": true
+          }
+        },
+        "cache": {
+          "page": "rival",
+          "cachedAssets": [
+            "store-c24ec87da8c6a8d3.css",
+            "storefront-75be4a19.js"
+          ],
+          "catalogReloadCalls": 1,
+          "catalogNetworkOnReload": [
+            1985
+          ]
+        }
+      },
+      "recovery": {
+        "path": "/api/order/req-c2567734-585d-4233-964d-4f38f558a6ae",
+        "status": 200,
+        "key": "req-c2567734-585d-4233-964d-4f38f558a6ae",
+        "packing": "order-2.csv"
+      },
+      "api": [
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1672
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1778
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=12",
+          "status": 200,
+          "bytes": 1815
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=24",
+          "status": 200,
+          "bytes": 1674
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 863
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1672
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "search": "",
+          "status": 200,
+          "bytes": 324
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 554
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 201,
+          "bytes": 547
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 409,
+          "bytes": 959
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 861
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 201,
+          "bytes": 813
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 549
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 201,
+          "bytes": 518
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1795
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=12",
+          "status": 200,
+          "bytes": 1816
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=24",
+          "status": 200,
+          "bytes": 1531
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?group=fresh&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1795
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "search": "",
+          "status": 200,
+          "bytes": 324
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "search": "",
+          "status": 200,
+          "bytes": 324
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 742
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 545
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/req-c2567734-585d-4233-964d-4f38f558a6ae",
+          "search": "",
+          "status": 200,
+          "bytes": 796
+        },
+        {
+          "method": "GET",
+          "path": "/api/packing/req-c2567734-585d-4233-964d-4f38f558a6ae",
+          "search": "",
+          "status": 200,
+          "bytes": 587
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1685
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1685
+        }
+      ],
+      "observed": "窄屏慢网下完成分段首屏、快速换类竞态、逐段浏览、杂粮→鲜食跨类采购、并发抢批 409 重核、末批售罄计数与详情、采购单保留售罄项报价、编号详情、找回与清单、缓存重载"
+    },
+    {
+      "workload": "narrow-small",
+      "cards": 6,
+      "mode": "split",
+      "browser": "141.0.7390.37",
+      "commitMs": 848.0486259999998,
+      "metrics": {
+        "firstViewMs": 483.80000000074506,
+        "navigation": 1834,
+        "firstViewBytes": 8883,
+        "startupJavaScript": [
+          "storefront-bef624dc.js"
+        ],
+        "assetRequests": [
+          {
+            "path": "/assets/store-c24ec87da8c6a8d3.css",
+            "search": "",
+            "start": 151.39999999850988,
+            "duration": 163.40000000223517,
+            "network": 1508,
+            "encoded": 1208,
+            "decoded": 3681
+          },
+          {
+            "path": "/assets/storefront-bef624dc.js",
+            "search": "",
+            "start": 151.60000000149012,
+            "duration": 193.5,
+            "network": 4097,
+            "encoded": 3797,
+            "decoded": 13322
+          },
+          {
+            "path": "/assets/purchase-98b82228.js",
+            "search": "",
+            "start": 1654.699999999255,
+            "duration": 145.80000000074506,
+            "network": 2961,
+            "encoded": 2661,
+            "decoded": 9069
+          },
+          {
+            "path": "/assets/batches-e809bace.js",
+            "search": "",
+            "start": 5504,
+            "duration": 136.89999999850988,
+            "network": 925,
+            "encoded": 625,
+            "decoded": 1440
+          }
+        ],
+        "detailLatency": 274.5,
+        "quoteReady": 15.200000002980232,
+        "longTasks": [],
+        "blocking": 0
+      },
+      "phases": [
+        {
+          "label": "catalogue",
+          "ms": 483.80000000074506,
+          "start": 0,
+          "finish": 483.80000000074506,
+          "transferred": 7049,
+          "scripts": [
+            {
+              "name": "storefront-bef624dc.js",
+              "network": 4097
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "batch",
+          "ms": 274.5,
+          "start": 5503.89999999851,
+          "finish": 5778.39999999851,
+          "transferred": 1549,
+          "scripts": [
+            {
+              "name": "batches-e809bace.js",
+              "network": 925
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "cart",
+          "ms": 15.200000002980232,
+          "start": 5852.39999999851,
+          "finish": 5867.60000000149,
+          "transferred": 0,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "quotation",
+          "ms": 150.19999999925494,
+          "start": 6319,
+          "finish": 6469.199999999255,
+          "transferred": 845,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "commit",
+          "ms": 158.39999999850988,
+          "start": 5034.5,
+          "finish": 5192.89999999851,
+          "transferred": 1113,
+          "scripts": [],
+          "tasks": []
+        }
+      ],
+      "catalogTimeline": [
+        {
+          "q": "",
+          "group": "",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 356.5,
+          "duration": 124.10000000149012,
+          "network": 1144,
+          "encoded": 844,
+          "decoded": 844
+        },
+        {
+          "q": "",
+          "group": "grain",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 770.5,
+          "duration": 210.39999999850988,
+          "network": 0,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 971.1000000014901,
+          "duration": 124,
+          "network": 655,
+          "encoded": 355,
+          "decoded": 355
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 5270.199999999255,
+          "duration": 130.69999999925494,
+          "network": 530,
+          "encoded": 230,
+          "decoded": 230
+        }
+      ],
+      "evidence": {
+        "workload": "narrow-small",
+        "extra": 0,
+        "pageSize": 12,
+        "fullCatalogBytes": 669,
+        "firstSegment": {
+          "bytes": 844,
+          "search": "?q=&group=&limit=12&offset=0",
+          "fullBytes": 669
+        },
+        "byteHalfGate": {
+          "pass": null,
+          "note": "少量目录首段即全量，不适用半额门槛"
+        },
+        "browserGateAtReady": {
+          "pageSize": 12,
+          "fullBytes": 669,
+          "first": {
+            "offset": 0,
+            "limit": "12",
+            "bytes": 1144,
+            "decoded": 844,
+            "start": 356.5,
+            "duration": 124.10000000149012
+          },
+          "calls": 1,
+          "beforeReady": 1,
+          "prefetchedSegments": 0,
+          "halfLimit": 334.5,
+          "passesByteHalf": false,
+          "passesNoPrefetch": true
+        },
+        "race": {
+          "delayedStaleGrain": true,
+          "staleReintroduced": false,
+          "finalGroups": [
+            "fresh"
+          ],
+          "status": "找到 2 件可订展品（分类「鲜食玉米」），首段显示 2 件"
+        },
+        "paging": {
+          "segmentsLoaded": 1,
+          "totalCards": 2,
+          "pageInfos": [],
+          "pagerEnd": true
+        },
+        "crossCategory": {
+          "cartSkus": [
+            "oat",
+            "corn"
+          ],
+          "quoteLots": [
+            "corn-early×6",
+            "oat-early×2"
+          ]
+        },
+        "soldout": {
+          "freshMatched": 2,
+          "freshAvailable": 1,
+          "soldOutSkus": [
+            "corn"
+          ],
+          "catalogCountReflectsSoldOut": true,
+          "detail": {
+            "status": 200,
+            "sku": "corn",
+            "lots": [
+              {
+                "id": "corn-early",
+                "quantity": 0
+              },
+              {
+                "id": "corn-late",
+                "quantity": 0
+              }
+            ]
+          }
+        },
+        "cartDetailBySku": {
+          "request": "/api/product/corn",
+          "status": 200
+        },
+        "quoteRetention": {
+          "soldOutLineRetained": true,
+          "issue": "UNAVAILABLE",
+          "available": 0,
+          "afterRemoval": {
+            "sku": "oat",
+            "lots": [
+              "oat-early×2"
+            ],
+            "feasible": true
+          }
+        },
+        "cache": {
+          "page": "rival",
+          "cachedAssets": [
+            "store-c24ec87da8c6a8d3.css",
+            "storefront-bef624dc.js"
+          ],
+          "catalogReloadCalls": 1,
+          "catalogNetworkOnReload": [
+            1019
+          ]
+        }
+      },
+      "recovery": {
+        "path": "/api/order/req-e9a2bbb2-31cf-4377-ba83-beabb466b8d9",
+        "status": 200,
+        "key": "req-e9a2bbb2-31cf-4377-ba83-beabb466b8d9",
+        "packing": "order-2.csv"
+      },
+      "api": [
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 844
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=0",
+          "status": 200,
+          "bytes": 355
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 863
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 844
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "search": "",
+          "status": 200,
+          "bytes": 324
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 554
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 201,
+          "bytes": 547
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 409,
+          "bytes": 959
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 861
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 201,
+          "bytes": 813
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 549
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 201,
+          "bytes": 518
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=0",
+          "status": 200,
+          "bytes": 230
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?group=fresh&limit=12&offset=0",
+          "status": 200,
+          "bytes": 230
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "search": "",
+          "status": 200,
+          "bytes": 324
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "search": "",
+          "status": 200,
+          "bytes": 324
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 742
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 545
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/req-e9a2bbb2-31cf-4377-ba83-beabb466b8d9",
+          "search": "",
+          "status": 200,
+          "bytes": 796
+        },
+        {
+          "method": "GET",
+          "path": "/api/packing/req-e9a2bbb2-31cf-4377-ba83-beabb466b8d9",
+          "search": "",
+          "status": 200,
+          "bytes": 587
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 719
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 719
+        }
+      ],
+      "observed": "窄屏慢网下完成分段首屏、快速换类竞态、逐段浏览、杂粮→鲜食跨类采购、并发抢批 409 重核、末批售罄计数与详情、采购单保留售罄项报价、编号详情、找回与清单、缓存重载"
+    },
+    {
+      "workload": "narrow-large",
+      "cards": 12,
+      "mode": "split",
+      "browser": "141.0.7390.37",
+      "commitMs": 864.6493750000009,
+      "metrics": {
+        "firstViewMs": 533.1999999992549,
+        "navigation": 1834,
+        "firstViewBytes": 9711,
+        "startupJavaScript": [
+          "storefront-bef624dc.js"
+        ],
+        "assetRequests": [
+          {
+            "path": "/assets/store-c24ec87da8c6a8d3.css",
+            "search": "",
+            "start": 151.30000000074506,
+            "duration": 163.89999999850988,
+            "network": 1508,
+            "encoded": 1208,
+            "decoded": 3681
+          },
+          {
+            "path": "/assets/storefront-bef624dc.js",
+            "search": "",
+            "start": 152.40000000223517,
+            "duration": 192.69999999925494,
+            "network": 4097,
+            "encoded": 3797,
+            "decoded": 13322
+          },
+          {
+            "path": "/assets/purchase-98b82228.js",
+            "search": "",
+            "start": 2045.699999999255,
+            "duration": 144.70000000298023,
+            "network": 2961,
+            "encoded": 2661,
+            "decoded": 9069
+          },
+          {
+            "path": "/assets/batches-e809bace.js",
+            "search": "",
+            "start": 6332.10000000149,
+            "duration": 133.5,
+            "network": 925,
+            "encoded": 625,
+            "decoded": 1440
+          }
+        ],
+        "detailLatency": 273.80000000074506,
+        "quoteReady": 17.5,
+        "longTasks": [],
+        "blocking": 0
+      },
+      "phases": [
+        {
+          "label": "catalogue",
+          "ms": 533.1999999992549,
+          "start": 0,
+          "finish": 533.1999999992549,
+          "transferred": 7877,
+          "scripts": [
+            {
+              "name": "storefront-bef624dc.js",
+              "network": 4097
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "batch",
+          "ms": 273.80000000074506,
+          "start": 6331.60000000149,
+          "finish": 6605.400000002235,
+          "transferred": 1549,
+          "scripts": [
+            {
+              "name": "batches-e809bace.js",
+              "network": 925
+            }
+          ],
+          "tasks": []
+        },
+        {
+          "label": "cart",
+          "ms": 17.5,
+          "start": 6676.699999999255,
+          "finish": 6694.199999999255,
+          "transferred": 0,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "quotation",
+          "ms": 149.79999999701977,
+          "start": 7143.400000002235,
+          "finish": 7293.199999999255,
+          "transferred": 845,
+          "scripts": [],
+          "tasks": []
+        },
+        {
+          "label": "commit",
+          "ms": 141.69999999925494,
+          "start": 5427.10000000149,
+          "finish": 5568.800000000745,
+          "transferred": 1113,
+          "scripts": [],
+          "tasks": []
+        }
+      ],
+      "catalogTimeline": [
+        {
+          "q": "",
+          "group": "",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 359.1000000014901,
+          "duration": 166.19999999925494,
+          "network": 1972,
+          "encoded": 1672,
+          "decoded": 1672
+        },
+        {
+          "q": "",
+          "group": "grain",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 781.1999999992549,
+          "duration": 208.5,
+          "network": 0,
+          "encoded": 0,
+          "decoded": 0
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 981.6000000014901,
+          "duration": 144.09999999776483,
+          "network": 2078,
+          "encoded": 1778,
+          "decoded": 1778
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 12,
+          "page": "",
+          "start": 1612.1000000014901,
+          "duration": 142.89999999850988,
+          "network": 2115,
+          "encoded": 1815,
+          "decoded": 1815
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 24,
+          "page": "",
+          "start": 1812.9000000022352,
+          "duration": 152.69999999925494,
+          "network": 1974,
+          "encoded": 1674,
+          "decoded": 1674
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 0,
+          "page": "",
+          "start": 5680.10000000149,
+          "duration": 140.69999999925494,
+          "network": 2095,
+          "encoded": 1795,
+          "decoded": 1795
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 12,
+          "page": "",
+          "start": 5862.10000000149,
+          "duration": 153.69999999925494,
+          "network": 2116,
+          "encoded": 1816,
+          "decoded": 1816
+        },
+        {
+          "q": "",
+          "group": "fresh",
+          "limit": "12",
+          "offset": 24,
+          "page": "",
+          "start": 6062.5,
+          "duration": 147.69999999925494,
+          "network": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        }
+      ],
+      "evidence": {
+        "workload": "narrow-large",
+        "extra": 100,
+        "pageSize": 12,
+        "fullCatalogBytes": 13150,
+        "firstSegment": {
+          "bytes": 1672,
+          "search": "?q=&group=&limit=12&offset=0",
+          "fullBytes": 13150
+        },
+        "byteHalfGate": {
+          "pass": true,
+          "ratio": 0.12714828897338404
+        },
+        "browserGateAtReady": {
+          "pageSize": 12,
+          "fullBytes": 13150,
+          "first": {
+            "offset": 0,
+            "limit": "12",
+            "bytes": 1972,
+            "decoded": 1672,
+            "start": 359.1000000014901,
+            "duration": 166.19999999925494
+          },
+          "calls": 1,
+          "beforeReady": 1,
+          "prefetchedSegments": 0,
+          "halfLimit": 6575,
+          "passesByteHalf": true,
+          "passesNoPrefetch": true
+        },
+        "race": {
+          "delayedStaleGrain": true,
+          "staleReintroduced": false,
+          "finalGroups": [
+            "fresh"
+          ],
+          "status": "找到 35 件可订展品（分类「鲜食玉米」），首段显示 12 件"
+        },
+        "paging": {
+          "segmentsLoaded": 3,
+          "totalCards": 35,
+          "pageInfos": [
+            "第 2 段 · 已显示 24 / 共 35 件可订",
+            "第 3 段 · 已显示 35 / 共 35 件可订"
+          ],
+          "pagerEnd": true
+        },
+        "crossCategory": {
+          "cartSkus": [
+            "oat",
+            "corn"
+          ],
+          "quoteLots": [
+            "corn-early×6",
+            "oat-early×2"
+          ]
+        },
+        "soldout": {
+          "freshMatched": 35,
+          "freshAvailable": 34,
+          "soldOutSkus": [
+            "corn"
+          ],
+          "catalogCountReflectsSoldOut": true,
+          "detail": {
+            "status": 200,
+            "sku": "corn",
+            "lots": [
+              {
+                "id": "corn-early",
+                "quantity": 0
+              },
+              {
+                "id": "corn-late",
+                "quantity": 0
+              }
+            ]
+          }
+        },
+        "cartDetailBySku": {
+          "request": "/api/product/corn",
+          "status": 200
+        },
+        "quoteRetention": {
+          "soldOutLineRetained": true,
+          "issue": "UNAVAILABLE",
+          "available": 0,
+          "afterRemoval": {
+            "sku": "oat",
+            "lots": [
+              "oat-early×2"
+            ],
+            "feasible": true
+          }
+        },
+        "cache": {
+          "page": "rival",
+          "cachedAssets": [
+            "store-c24ec87da8c6a8d3.css",
+            "storefront-bef624dc.js"
+          ],
+          "catalogReloadCalls": 1,
+          "catalogNetworkOnReload": [
+            1985
+          ]
+        }
+      },
+      "recovery": {
+        "path": "/api/order/req-20a3dd89-108e-432b-9c6f-c10b6300edfe",
+        "status": 200,
+        "key": "req-20a3dd89-108e-432b-9c6f-c10b6300edfe",
+        "packing": "order-2.csv"
+      },
+      "api": [
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1672
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1778
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=12",
+          "status": 200,
+          "bytes": 1815
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=24",
+          "status": 200,
+          "bytes": 1674
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 863
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1672
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "search": "",
+          "status": 200,
+          "bytes": 324
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 554
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 201,
+          "bytes": 547
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 409,
+          "bytes": 959
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 861
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 201,
+          "bytes": 813
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 549
+        },
+        {
+          "method": "POST",
+          "path": "/api/orders",
+          "search": "",
+          "status": 201,
+          "bytes": 518
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1795
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=12",
+          "status": 200,
+          "bytes": 1816
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=fresh&limit=12&offset=24",
+          "status": 200,
+          "bytes": 1531
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?group=fresh&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1795
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "search": "",
+          "status": 200,
+          "bytes": 324
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "GET",
+          "path": "/api/product/corn",
+          "search": "",
+          "status": 200,
+          "bytes": 324
+        },
+        {
+          "method": "GET",
+          "path": "/api/delivery",
+          "search": "",
+          "status": 200,
+          "bytes": 277
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 742
+        },
+        {
+          "method": "POST",
+          "path": "/api/quote",
+          "search": "",
+          "status": 200,
+          "bytes": 545
+        },
+        {
+          "method": "GET",
+          "path": "/api/order/req-20a3dd89-108e-432b-9c6f-c10b6300edfe",
+          "search": "",
+          "status": 200,
+          "bytes": 796
+        },
+        {
+          "method": "GET",
+          "path": "/api/packing/req-20a3dd89-108e-432b-9c6f-c10b6300edfe",
+          "search": "",
+          "status": 200,
+          "bytes": 587
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1685
+        },
+        {
+          "method": "GET",
+          "path": "/api/catalog",
+          "search": "?q=&group=&limit=12&offset=0",
+          "status": 200,
+          "bytes": 1685
+        }
+      ],
+      "observed": "窄屏慢网下完成分段首屏、快速换类竞态、逐段浏览、杂粮→鲜食跨类采购、并发抢批 409 重核、末批售罄计数与详情、采购单保留售罄项报价、编号详情、找回与清单、缓存重载"
+    }
+  ],
+  "comparisons": [
+    {
+      "workload": "narrow-small",
+      "traffic": {
+        "GET /api/catalog 200": {
+          "calls": 7,
+          "bytes": 3941
+        },
+        "GET /api/delivery 200": {
+          "calls": 4,
+          "bytes": 1108
+        },
+        "GET /api/order/<key> 200": {
+          "calls": 1,
+          "bytes": 796
+        },
+        "GET /api/packing/<key> 200": {
+          "calls": 1,
+          "bytes": 587
+        },
+        "GET /api/product/corn 200": {
+          "calls": 3,
+          "bytes": 972
+        },
+        "POST /api/orders 201": {
+          "calls": 3,
+          "bytes": 1878
+        },
+        "POST /api/orders 409": {
+          "calls": 1,
+          "bytes": 959
+        },
+        "POST /api/quote 200": {
+          "calls": 6,
+          "bytes": 4114
+        }
+      },
+      "savedBytes": 2466,
+      "browseDifference": -30.699999999254942,
+      "detailDifference": 139.59999999776483,
+      "cartDifference": 11.600000005215406,
+      "commitDifference": 1.6267919999995684,
+      "workDifference": -2
+    },
+    {
+      "workload": "narrow-large",
+      "traffic": {
+        "GET /api/catalog 200": {
+          "calls": 11,
+          "bytes": 18918
+        },
+        "GET /api/delivery 200": {
+          "calls": 4,
+          "bytes": 1108
+        },
+        "GET /api/order/<key> 200": {
+          "calls": 1,
+          "bytes": 796
+        },
+        "GET /api/packing/<key> 200": {
+          "calls": 1,
+          "bytes": 587
+        },
+        "GET /api/product/corn 200": {
+          "calls": 3,
+          "bytes": 972
+        },
+        "POST /api/orders 201": {
+          "calls": 3,
+          "bytes": 1878
+        },
+        "POST /api/orders 409": {
+          "calls": 1,
+          "bytes": 959
+        },
+        "POST /api/quote 200": {
+          "calls": 6,
+          "bytes": 4114
+        }
+      },
+      "savedBytes": 2466,
+      "browseDifference": -13.400000002235174,
+      "detailDifference": 133.10000000149012,
+      "cartDifference": 14.900000002235174,
+      "commitDifference": 53.64691600000151,
+      "workDifference": 0
+    }
+  ],
+  "gates": {
+    "summary": [
+      {
+        "mode": "full",
+        "workload": "narrow-small",
+        "checks": {
+          "首段无预取": true,
+          "快速换类旧响应不回灌": true,
+          "逐段浏览到底": true,
+          "跨类采购保留两项": true,
+          "售罄计数与详情": true,
+          "采购单按编号打开详情": true,
+          "售罄报价保留选择": true,
+          "缓存重载命中入口": true
+        }
+      },
+      {
+        "mode": "full",
+        "workload": "narrow-large",
+        "checks": {
+          "首段无预取": true,
+          "快速换类旧响应不回灌": true,
+          "逐段浏览到底": true,
+          "跨类采购保留两项": true,
+          "售罄计数与详情": true,
+          "采购单按编号打开详情": true,
+          "售罄报价保留选择": true,
+          "缓存重载命中入口": true,
+          "百件首段字节少于全量一半": true
+        }
+      },
+      {
+        "mode": "split",
+        "workload": "narrow-small",
+        "checks": {
+          "首段无预取": true,
+          "快速换类旧响应不回灌": true,
+          "逐段浏览到底": true,
+          "跨类采购保留两项": true,
+          "售罄计数与详情": true,
+          "采购单按编号打开详情": true,
+          "售罄报价保留选择": true,
+          "缓存重载命中入口": true
+        }
+      },
+      {
+        "mode": "split",
+        "workload": "narrow-large",
+        "checks": {
+          "首段无预取": true,
+          "快速换类旧响应不回灌": true,
+          "逐段浏览到底": true,
+          "跨类采购保留两项": true,
+          "售罄计数与详情": true,
+          "采购单按编号打开详情": true,
+          "售罄报价保留选择": true,
+          "缓存重载命中入口": true,
+          "百件首段字节少于全量一半": true
+        }
+      }
+    ],
+    "failures": []
+  }
+}

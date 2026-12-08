@@ -2,7 +2,7 @@ import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {gzipSync,brotliCompressSync} from 'node:zlib';
-import {catalogueWithExtra} from './catalog.js';
+import {catalogueWithExtra,CATALOG_PAGE_SIZE,CATALOG_PAGE_MAX} from './catalog.js';
 import {demand, identity, MarketError} from './contract.js';
 import {options} from './delivery.js';
 import {openLedger} from './ledger.js';
@@ -11,11 +11,44 @@ import {shell} from '../web/shell.js';
 
 function send(response,status,type,body,headers={}) {
   const bytes = Buffer.from(body);
+  response.harvestBytes = bytes.length;
   response.writeHead(status,{
     'Content-Type':type,'Content-Length':bytes.length,'X-Content-Type-Options':'nosniff',
     'Cache-Control':'no-store',...headers,
   });
   response.end(bytes);
+}
+
+function parseSegment(url) {
+  let limit = CATALOG_PAGE_SIZE;
+  const rawLimit = url.searchParams.get('limit');
+  if (rawLimit !== null) {
+    if (rawLimit === 'all') {
+      limit = 100000;
+    } else {
+      const value = Number(rawLimit);
+      demand(Number.isInteger(value) && value >= 1 && value <= CATALOG_PAGE_MAX,
+        400,'INVALID_QUERY','每段数量需为 1 至 '+CATALOG_PAGE_MAX+' 的整数');
+      limit = value;
+    }
+  }
+  let offset = 0;
+  const rawOffset = url.searchParams.get('offset');
+  if (rawOffset !== null) {
+    const value = Number(rawOffset);
+    demand(Number.isInteger(value) && value >= 0 && value <= 100000,
+      400,'INVALID_QUERY','分段起点需为非负整数');
+    offset = value;
+  } else {
+    const rawPage = url.searchParams.get('page');
+    if (rawPage !== null) {
+      const page = Number(rawPage);
+      demand(Number.isInteger(page) && page >= 1 && page <= 10000,
+        400,'INVALID_QUERY','分段页码需为不小于 1 的整数');
+      offset = (page-1)*limit;
+    }
+  }
+  return {limit,offset};
 }
 
 function json(response,status,body) {
@@ -88,8 +121,14 @@ export async function startMarket(directory,{port=0, extra=0, archive, persist} 
         'X-Release':manifest.id,
       });
     } else if (url.pathname === '/api/catalog') {
-      json(response,200,{records:catalog.browse({group:url.searchParams.get('group') ?? '',
-        query:url.searchParams.get('q') ?? ''})});
+      const segment = parseSegment(url);
+      const page = catalog.page({
+        group:url.searchParams.get('group') ?? '',
+        query:url.searchParams.get('q') ?? '',
+        limit:segment.limit,offset:segment.offset,
+        inventory:ledger.inventory(),
+      });
+      json(response,200,page);
     } else if (url.pathname.startsWith('/api/product/')) {
       json(response,200,ledger.inspect(identity(url.pathname.slice(13),'商品编号')));
     } else if (url.pathname === '/api/delivery') {
@@ -113,8 +152,8 @@ export async function startMarket(directory,{port=0, extra=0, archive, persist} 
   const server = http.createServer(async (request,response) => {
     const url = new URL(request.url,'http://127.0.0.1');
     response.once('finish',() => {
-      requests.push({method:request.method,path:url.pathname,status:response.statusCode,
-        bytes:Number(response.getHeader('Content-Length') ?? 0)});
+      requests.push({method:request.method,path:url.pathname,search:url.search,
+        status:response.statusCode,bytes:Number(response.harvestBytes ?? 0)});
     });
     try {
       if (request.method === 'GET') await get(request,response,url);

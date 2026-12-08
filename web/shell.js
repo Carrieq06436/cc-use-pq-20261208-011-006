@@ -13,6 +13,11 @@ const markup = `<main>
   </form>
   <p id="status" role="status">正在加载展品</p>
   <section id="products" aria-label="展品目录"></section>
+  <nav id="pager" aria-label="目录分段" hidden>
+    <p id="page-info" class="page-info"></p>
+    <button id="load-more" class="primary" type="button">加载下一段</button>
+    <p id="pager-end" class="pager-end" hidden>已显示全部符合条件的展品</p>
+  </nav>
   <section id="panel" hidden aria-label="采购详情"></section>
 </main>`;
 

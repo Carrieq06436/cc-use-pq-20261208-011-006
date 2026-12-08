@@ -40,8 +40,9 @@ export function compareProfiles(manifests,profiles) {
       throw new Error('发布图的首屏功能归属错误：'+feature);
     }
   }
+  const workloads = [...new Set(profiles.map(profile => profile.workload))];
   const output = [];
-  for (const workload of ['desk','slow-mobile']) {
+  for (const workload of workloads) {
     const base = profiles.find(profile => profile.mode === 'full' && profile.workload === workload);
     const candidate = profiles.find(profile => profile.mode === 'split' && profile.workload === workload);
     if (!base || !candidate || base.browser !== candidate.browser || base.cards !== candidate.cards) {

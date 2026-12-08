@@ -128,5 +128,8 @@ export async function openLedger(catalog,{file, persist} = {}) {
     state() {
       return {orders:orders.size};
     },
+    inventory() {
+      return new Map(inventory);
+    },
   };
 }
